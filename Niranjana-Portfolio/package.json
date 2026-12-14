@@ -16,6 +16,7 @@
     "test:prod": "node tests/production.test.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "framer-motion": "^11.18.2",
     "lucide-react": "^0.468.0",
     "pdfjs-dist": "^4.10.38",

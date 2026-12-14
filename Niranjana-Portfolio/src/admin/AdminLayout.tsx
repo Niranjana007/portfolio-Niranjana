@@ -97,14 +97,30 @@ export default function AdminLayout({ onLogout }: { onLogout: () => void }) {
     toast('Unpublished changes discarded.', 'info');
   };
 
-  const logout = async () => {
-    if (anyDirty && !(await confirm({ title: 'Log out with unsaved changes?', message: 'Edits on this page that haven’t been saved will be lost.', confirmLabel: 'Log out', danger: true })))
-      return;
+
+const logout = async () => {
+  if (
+    anyDirty &&
+    !(await confirm({
+      title: 'Log out with unsaved changes?',
+      message: 'Edits on this page that haven’t been saved will be lost.',
+      confirmLabel: 'Log out',
+      danger: true,
+    }))
+  ) {
+    return;
+  }
+
+  try {
+    await auth.logout();
     unsaved.clearAll();
-    auth.logout();
     onLogout();
     navigate('/admin', { replace: true });
-  };
+  } catch (error) {
+    toast((error as Error).message || 'Unable to log out.', 'error');
+  }
+};
+
 
   // Rendered twice (desktop sidebar + mobile drawer). Each copy needs its own layoutId:
   // a shared one makes the drawer's exit animation wait forever on the hidden twin.

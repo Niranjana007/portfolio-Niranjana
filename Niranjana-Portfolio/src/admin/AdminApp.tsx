@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
+
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { auth } from '@/services/auth';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
@@ -23,8 +24,49 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const PreviewPage = lazy(() => import('./pages/PreviewPage'));
 
 export default function AdminApp() {
-  const [loggedIn, setLoggedIn] = useState(() => auth.isLoggedIn());
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [checking, setChecking] = useState(true);
+
   useDocumentMeta('Admin — Portfolio', 'Portfolio content management');
+
+  useEffect(() => {
+    let active = true;
+
+    const unsubscribe = auth.onAuthStateChange((isAdmin) => {
+      if (active) {
+        setLoggedIn(isAdmin);
+        setChecking(false);
+      }
+    });
+
+    auth.getSession()
+      .then((user) => {
+        if (active) {
+          setLoggedIn(Boolean(user));
+          setChecking(false);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setLoggedIn(false);
+          setChecking(false);
+        }
+      });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
+
+  if (checking) {
+    return (
+      <main className="grid min-h-svh place-items-center bg-ivory">
+        <div className="size-8 animate-spin rounded-full border-2 border-lavender border-t-accent" />
+        <span className="sr-only">Checking admin session...</span>
+      </main>
+    );
+  }
 
   return (
     <ToastProvider>
@@ -33,7 +75,11 @@ export default function AdminApp() {
           <AdminLogin onSuccess={() => setLoggedIn(true)} />
         ) : (
           <Routes>
-            <Route element={<AdminLayout onLogout={() => setLoggedIn(false)} />}>
+            <Route
+              element={
+                <AdminLayout onLogout={() => setLoggedIn(false)} />
+              }
+            >
               <Route index element={<Dashboard />} />
               <Route path="profile" element={<Lazy el={<PersonalInfo />} />} />
               <Route path="about" element={<Lazy el={<AboutPage />} />} />
