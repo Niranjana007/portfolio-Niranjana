@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Abstract cover: flowing natural fibre strands under a magnifying lens">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCECEF"/>
+      <stop offset="1" stop-color="#FDF5F2"/>
+    </linearGradient>
+    <clipPath id="lens"><circle cx="1050" cy="460" r="250"/></clipPath>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="220" cy="220" r="240" fill="#FCEDE3"/>
+  <circle cx="1460" cy="880" r="220" fill="#F0EBFA"/>
+  <!-- fibres -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-40 700 C 300 560, 520 820, 860 620 S 1360 520, 1660 640" stroke="#F4DCE2" stroke-width="26"/>
+    <path d="M-40 760 C 280 640, 560 860, 880 690 S 1380 600, 1660 720" stroke="#DDD5F2" stroke-width="16"/>
+    <path d="M-40 640 C 320 500, 520 760, 840 560 S 1340 460, 1660 560" stroke="#F5EBC5" stroke-width="14"/>
+    <path d="M-40 820 C 300 720, 600 900, 900 760 S 1400 680, 1660 800" stroke="#DCE8D9" stroke-width="20"/>
+    <path d="M-40 590 C 340 460, 540 700, 860 510 S 1320 420, 1660 500" stroke="#75665C" stroke-width="3" opacity=".45"/>
+  </g>
+  <!-- magnified view -->
+  <circle cx="1050" cy="460" r="250" fill="#FFFFFF"/>
+  <g clip-path="url(#lens)" fill="none" stroke-linecap="round">
+    <path d="M760 420 C 900 330, 1000 520, 1340 380" stroke="#F4DCE2" stroke-width="60"/>
+    <path d="M760 520 C 900 430, 1040 620, 1340 480" stroke="#DDD5F2" stroke-width="44"/>
+    <path d="M760 330 C 920 260, 1020 420, 1340 290" stroke="#F5EBC5" stroke-width="40"/>
+    <path d="M760 610 C 920 540, 1060 700, 1340 580" stroke="#DCE8D9" stroke-width="50"/>
+    <g stroke="#75665C" stroke-width="2" opacity=".35">
+      <path d="M760 420 C 900 330, 1000 520, 1340 380"/><path d="M760 520 C 900 430, 1040 620, 1340 480"/>
+    </g>
+    <g fill="#FFFFFF" stroke="none" opacity=".8"><circle cx="930" cy="410" r="8"/><circle cx="1120" cy="470" r="6"/><circle cx="1010" cy="560" r="7"/></g>
+  </g>
+  <circle cx="1050" cy="460" r="250" fill="none" stroke="#75665C" stroke-width="6" opacity=".7"/>
+  <path d="M1225 640 L1360 790" stroke="#75665C" stroke-width="26" stroke-linecap="round" opacity=".7"/>
+  <!-- annotations -->
+  <g stroke="#B8A5C8" stroke-width="3" fill="none"><path d="M860 300 L700 210 H520"/></g>
+  <rect x="380" y="186" width="140" height="48" rx="24" fill="#FFFFFF" stroke="#DDD5F2" stroke-width="3"/>
+  <rect x="408" y="204" width="84" height="12" rx="6" fill="#DDD5F2"/>
+  <g fill="#B8A5C8" opacity=".6"><circle cx="1450" cy="160" r="6"/><circle cx="560" cy="420" r="5"/></g>
+</svg>
