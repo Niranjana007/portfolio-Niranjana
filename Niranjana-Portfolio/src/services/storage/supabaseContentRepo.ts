@@ -46,8 +46,8 @@ export const supabaseContentRepo: ContentRepository = {
       .eq('id', ROW_ID)
       .maybeSingle();
 
-    if (error) throw error;
-
+    // Draft rows are private. Anonymous/public visitors cannot read them.
+    if (error) return localContentRepo.loadDraft();
     if (data) return data.content;
 
     return localContentRepo.loadDraft();
@@ -89,33 +89,6 @@ export const supabaseContentRepo: ContentRepository = {
   },
 
   subscribe(onChange) {
-    const localUnsubscribe = localContentRepo.subscribe(onChange);
-
-    const channel = supabase
-      .channel('portfolio-content-changes')
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'portfolio_published',
-        },
-        onChange,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'portfolio_drafts',
-        },
-        onChange,
-      )
-      .subscribe();
-
-    return () => {
-      localUnsubscribe();
-      void supabase.removeChannel(channel);
-    };
+    return localContentRepo.subscribe(onChange);
   },
 };

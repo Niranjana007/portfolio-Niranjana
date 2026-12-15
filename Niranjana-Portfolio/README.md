@@ -4,13 +4,13 @@ A premium, pastel-editorial portfolio for **Data Analytics & Cloud Solutions**, 
 self-managed **admin portal** at `/admin`.
 
 Built with React 18 · Vite 6 · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide icons ·
-IndexedDB + localStorage (local-first, no paid backend).
+Supabase (content and media) with IndexedDB as a local fallback cache.
 
 > Full technical documentation: **`Niranjana-Portfolio-Technical-Documentation.pdf`** (in this folder;
 > HTML source in `docs/`, rebuild with `node scripts/build-docs.mjs`).
 >
-> **Nothing has been deployed or put online.** “Publish” inside the admin only updates the live version
-> in your own browser.
+> Supabase configuration is in `.env.local`. Run `supabase/migrations/20261214_portfolio_storage.sql`
+> in the Supabase SQL Editor before uploading media. “Publish” writes the live portfolio content to Supabase.
 
 ---
 
@@ -55,13 +55,11 @@ Forgot the password? In the browser's developer console run
 
 ## 4. Where content lives (important)
 
-- Text and settings → **localStorage**; uploaded images/PDFs/videos → **IndexedDB**, in *the browser you used*.
-- Changes made in the admin are **not** shared with other visitors, other browsers or other devices, and they are
-  **not** inside this project folder or the zip.
-- To move edits to another browser/computer: **Admin → Website Settings → Export JSON backup**, then
-  **Import backup** on the other machine.
-- The starting (demo) content is in `src/data/seed.ts` and the files in `public/seed/`. A deployed site shows this
-  seed content to visitors until a backend is connected (see the technical documentation, “Future backend”).
+- Text and settings → Supabase tables `portfolio_drafts` and `portfolio_published`.
+- Uploaded images/PDFs/videos → the public `portfolio-media` Supabase Storage bucket.
+- `Save changes` updates the draft; `Publish` copies the draft to the public published table.
+- IndexedDB remains a local fallback cache for media and does not replace Supabase publishing.
+- The starting (demo) content is in `src/data/seed.ts` and the files in `public/seed/`.
 
 ## 5. Deploy
 

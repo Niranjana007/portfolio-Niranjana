@@ -156,7 +156,7 @@ export default function Dashboard() {
             <div className="flex gap-3 rounded-2xl bg-blue p-4 text-xs leading-relaxed text-ink-soft">
               <Info className="mt-0.5 size-4 shrink-0 text-accent-ink" />
               <p>
-                Content and uploads are stored <strong className="font-medium text-ink">in this browser only</strong>. Visitors on other devices won’t see changes made here until a backend is connected. Export a backup from{' '}
+                Content and uploads are published <strong className="font-medium text-ink">through Supabase</strong>. You can still export a backup from{' '}
                 <Link to="/admin/settings" className="underline">
                   Website Settings
                 </Link>{' '}

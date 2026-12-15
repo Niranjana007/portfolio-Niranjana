@@ -7,8 +7,8 @@
  * MediaRef is a string that can be:
  *   ''                 → nothing set
  *   '/seed/…'          → a file bundled with the site (in /public)
- *   'media:<id>'       → a file uploaded through the admin (stored in IndexedDB locally,
- *                        or in a backend bucket once one is connected)
+ *   'media:<id>'       → a file uploaded through the admin (stored in Supabase Storage,
+ *                        with IndexedDB used as a local fallback cache)
  *   'https://…'        → an external URL
  */
 import type { ThemeColors, Tint } from '@/theme/tokens';
